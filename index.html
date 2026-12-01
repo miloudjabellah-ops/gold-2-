@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسعار الذهب - المغرب</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#fff;text-align:center;padding:20px}
+.card{background:#222;padding:20px;border-radius:15px;margin:15px 0;border:2px solid gold}
+h1{color:gold}
+.price{font-size:32px;color:#ffd700;font-weight:bold}
+button{background:gold;border:none;padding:12px 20px;border-radius:10px;font-size:18px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>✨ أسعار الذهب اليوم ✨</h1>
+<p>المغرب - تحديث مباشر</p>
+<div class="card"><p>ذهب 24 قيراط</p><div class="price" id="p24">... درهم</div></div>
+<div class="card"><p>ذهب 22 قيراط</p><div class="price" id="p22">... درهم</div></div>
+<div class="card"><p>ذهب 18 قيراط</p><div class="price" id="p18">... درهم</div></div>
+<button onclick="load()">تحديث السعر 🔄</button>
+<p id="time"></p>
+<script>
+async function load(){
+try{
+let r=await fetch('https://data-asg.goldprice.org/dbXRates/USD');
+let d=await r.json();
+let ounce=d.items[0].curr+' '+d.items[0].pc;
+let usd=d.items[0].curr;
+let mad=usd*9.1;
+document.getElementById('p24').innerText=Math.round(mad)+' درهم / غرام';
+document.getElementById('p22').innerText=Math.round(mad*22/24)+' درهم / غرام';
+document.getElementById('p18').innerText=Math.round(mad*18/24)+' درهم / غرام';
+document.getElementById('time').innerText='آخر تحديث: '+new Date().toLocaleString('ar-MA');
+}catch(e){document.getElementById('time').innerText='جرب عاود، الإنترنت ضعيفة';}
+}
+load();
+</script>
+</body>
+</html>
