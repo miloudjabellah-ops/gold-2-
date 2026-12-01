@@ -3,36 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أسعار الذهب - المغرب</title>
+<title>أسعار الذهب - المغرب اليوم</title>
 <style>
 body{font-family:sans-serif;background:#111;color:#fff;text-align:center;padding:20px}
-.card{background:#222;padding:20px;border-radius:15px;margin:15px 0;border:2px solid gold}
-h1{color:gold}
+h1{color:#ffd700}
+.card{background:#222;padding:15px;margin:10px auto;border-radius:12px;max-width:400px}
 .price{font-size:32px;color:#ffd700;font-weight:bold}
-button{background:gold;border:none;padding:12px 20px;border-radius:10px;font-size:18px;font-weight:bold}
+button{background:#ffd700;border:none;padding:12px 20px;border-radius:10px;font-size:18px;font-weight:bold}
 </style>
 </head>
 <body>
-<h1>✨ أسعار الذهب اليوم ✨</h1>
-<p>المغرب - تحديث مباشر</p>
-<div class="card"><p>ذهب 24 قيراط</p><div class="price" id="p24">... درهم</div></div>
-<div class="card"><p>ذهب 22 قيراط</p><div class="price" id="p22">... درهم</div></div>
-<div class="card"><p>ذهب 18 قيراط</p><div class="price" id="p18">... درهم</div></div>
-<button onclick="load()">تحديث السعر 🔄</button>
-<p id="time"></p>
+<h1>💰 أسعار الذهب اليوم</h1>
+<div class="card"><div>عيار 24 - غرام</div><div class="price" id="p24">... درهم</div></div>
+<div class="card"><div>عيار 22 - غرام</div><div class="price" id="p22">... درهم</div></div>
+<div class="card"><div>عيار 18 - غرام</div><div class="price" id="p18">... درهم</div></div>
+<button onclick="load()">🔄 تحديث السعر</button>
+<p id="time">جاري التحميل...</p>
 <script>
 async function load(){
+document.getElementById("time").innerText="جاري التحميل...";
 try{
-let r=await fetch('https://data-asg.goldprice.org/dbXRates/USD');
-let d=await r.json();
-let ounce=d.items[0].curr+' '+d.items[0].pc;
-let usd=d.items[0].curr;
-let mad=usd*9.1;
-document.getElementById('p24').innerText=Math.round(mad)+' درهم / غرام';
-document.getElementById('p22').innerText=Math.round(mad*22/24)+' درهم / غرام';
-document.getElementById('p18').innerText=Math.round(mad*18/24)+' درهم / غرام';
-document.getElementById('time').innerText='آخر تحديث: '+new Date().toLocaleString('ar-MA');
-}catch(e){document.getElementById('time').innerText='جرب عاود، الإنترنت ضعيفة';}
+let r1=await fetch('https://api.gold-api.com/price/XAU');
+let d1=await r1.json();
+let goldOunce=d1.price;
+let r2=await fetch('https://open.er-api.com/v6/latest/USD');
+let d2=await r2.json();
+let usdToMad=d2.rates.MAD || 9.1;
+let gram24=(goldOunce/31.1035)*usdToMad;
+document.getElementById("p24").innerText=Math.round(gram24)+" درهم";
+document.getElementById("p22").innerText=Math.round(gram24*22/24)+" درهم";
+document.getElementById("p18").innerText=Math.round(gram24*18/24)+" درهم";
+document.getElementById("time").innerText="آخر تحديث: "+new Date().toLocaleString('ar-MA');
+}catch(e){
+document.getElementById("time").innerText="جرب عاود، الإنترنت ضعيفة";
+}
 }
 load();
 </script>
